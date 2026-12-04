@@ -1,0 +1,37 @@
+{
+    "name": "fierce_wings",
+    "persistent_data": true,
+    "icon": "minecraft:feather",
+    "gui_display_type": "tree",
+    "depends_on": "yha:quirk",
+    "abilities": {
+        "info_ability": {
+            "type": "palladium:dummy",
+            "properties": {
+                "description": "This is an example set up power, ready for you to add stuff!",
+                "hidden_in_gui": false,
+                "hidden_in_bar": true,
+                "title": "fierce_wings",
+                "icon": "minecraft:feather"
+            }
+        },
+        "feather_shot": {
+            "type": "palladium:projectile",
+            "inaccuracy": 0,
+            "velocity": 1.5,
+            "entity_type": "minecraft:arrow",
+            "properties": {
+                "title": "Feather Shot",
+                "description": "Fire a sharp feather forwards, piercing enemies",
+                "hidden_in_gui": false,
+                "hidden_in_bar": false
+            },
+            "state": {
+                "enabling": {
+                    "type": "palladium:ability_enabled",
+                    "ability": "ff:feather_shot"
+                }
+            }
+        }
+    }
+}
