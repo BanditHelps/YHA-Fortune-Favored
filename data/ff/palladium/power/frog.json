@@ -13,6 +13,43 @@
     },
     "persistent_data": true,
     "abilities": {
+        "constantability_xp": {
+            "type": "yha:on_power_event",
+            "event": "yha:ability_success",
+            "action": {
+                "type": "yha:change_power_xp",
+                "amount": 2,
+                "cooldown_ticks": 500,
+                "reward_id": "frog_constant_xp"
+            },
+            "properties": {
+                "hidden_in_gui": true,
+                "hidden_in_bar": true,
+                "allow_dampening": false
+            },
+            "abilities": [
+                "camouflage"
+            ]
+        },
+        "ability_xp": {
+            "type": "yha:on_power_event",
+            "event": "yha:ability_success",
+            "action": {
+                "type": "yha:change_power_xp",
+                "amount": 5,
+                "cooldown_ticks": 100,
+                "reward_id": "frog_xp"
+            },
+            "properties": {
+                "hidden_in_gui": true,
+                "hidden_in_bar": true,
+                "allow_dampening": false
+            },
+            "abilities": [
+                "tongue_grapple",
+                "substance"
+            ]
+        },
         "quirk_info": {
             "type": "palladium:dummy",
             "properties": {
@@ -31,7 +68,7 @@
             }
         },
         "jump": {
-            "type": "palladium:command",
+            "type": "palladium:attribute_modifier",
             "properties": {
                 "hidden_in_gui": true,
                 "gui_toggle": true,
@@ -46,25 +83,25 @@
                 },
                 "description": "When on, jump much higher than normal [Can be toggled off if it's annoying or unneeded at times"
             },
-            "first_tick_commands": [
-                "attribute @s minecraft:jump_strength base set 0.75"
-            ],
-            "last_tick_commands": [
-                "attribute @s minecraft:jump_strength base set 0.4111"
-            ],
+            "modifiers": {
+                "amount": 0.75,
+                "attribute": "minecraft:jump_strength",
+                "id": "leap",
+                "operation": "add_value"
+            },
             "state": {
                 "enabling": {
-                    "type": "palladium:conditional",
-                    "conditions": {
-                        "type": "yha:gui_toggle"
-                    }
+                    "type": "yha:gui_toggle"
                 }
             }
         },
         "tongue_grapple": {
             "type": "palladium:grapple",
             "mode": "one_shot",
-            "range": 20,
+            "range": {
+                "type": "palladium:molang_float",
+                "molang": "20 + 5 * yha.quirk_factor()"
+            },
             "speed": 1.5,
             "beam_renderer": "ff:tongue",
             "properties": {
@@ -73,6 +110,9 @@
                 "hidden_in_gui": false,
                 "title": {
                     "text": "Tongue Grapple"
+                },
+                "description": {
+                    "text": "Let's you shoot out your tongue to grab onto surfaces to pull yourself to it or pull entities to you"
                 },
                 "icon": "ff:textures/icons/tongue.png"
             },
@@ -137,8 +177,7 @@
                     "type": "palladium:buyable",
                     "cost": {
                         "type": "yha:power_upgrade_point",
-                        "points": 1,
-                        "power": "ff:frog"
+                        "points": 1
                     },
                     "conditions": {
                         "type": "palladium:ability_unlocked",
@@ -163,13 +202,18 @@
             }
         },
         "stomach": {
-            "type": "palladium:dummy",
+            "type": "yha:portable_storage",
+            "storage_id": "stomach_storage",
+            "slots": 9,
             "properties": {
                 "list_index": 2,
                 "color": "magenta",
                 "hidden_in_gui": false,
                 "title": {
                     "text": "Stomach Storage"
+                },
+                "description": {
+                    "text": "Open your mouth and store stuff in your stomach for safe keeping"
                 },
                 "icon": "ff:textures/icons/stomach.png"
             },
@@ -187,8 +231,7 @@
                     "type": "palladium:buyable",
                     "cost": {
                         "type": "yha:power_upgrade_point",
-                        "points": 2,
-                        "power": "ff:frog"
+                        "points": 2
                     },
                     "conditions": {
                         "type": "palladium:ability_unlocked",
@@ -229,6 +272,7 @@
                 "title": {
                     "text": "Camouflage"
                 },
+                "description": "Change your body to suit it's environment hiding yourself from plain sight (Possible to be seen, just harder to see than normal)",
                 "icon": "ff:textures/icons/camo.png"
             },
             "state": {
@@ -240,22 +284,13 @@
                     "behaviour": "toggle",
                     "time": 0,
                     "cooldown": 3,
-                    "when_unavailable": "cancel",
-                    "conditions": {
-                        "type": "palladium:not",
-                        "conditions": [
-                            {
-                                "type": "palladium:moving"
-                            }
-                        ]
-                    }
+                    "when_unavailable": "cancel"
                 },
                 "unlocking": {
                     "type": "palladium:buyable",
                     "cost": {
                         "type": "yha:power_upgrade_point",
-                        "points": 3,
-                        "power": "ff:frog"
+                        "points": 3
                     },
                     "conditions": {
                         "type": "palladium:ability_unlocked",

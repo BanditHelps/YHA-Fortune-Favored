@@ -13,6 +13,44 @@
     },
     "persistent_data": true,
     "abilities": {
+        "constantability_xp": {
+            "type": "yha:on_power_event",
+            "event": "yha:ability_success",
+            "action": {
+                "type": "yha:change_power_xp",
+                "amount": 2,
+                "cooldown_ticks": 400,
+                "reward_id": "hardening_constant_xp"
+            },
+            "properties": {
+                "hidden_in_gui": true,
+                "hidden_in_bar": true,
+                "allow_dampening": false
+            },
+            "abilities": [
+                "block",
+                "harden_body"
+            ]
+        },
+        "ability_xp": {
+            "type": "yha:on_power_event",
+            "event": "yha:ability_success",
+            "action": {
+                "type": "yha:change_power_xp",
+                "amount": 5,
+                "cooldown_ticks": 100,
+                "reward_id": "hardening_xp"
+            },
+            "properties": {
+                "hidden_in_gui": true,
+                "hidden_in_bar": true,
+                "allow_dampening": false
+            },
+            "abilities": [
+                "red_gauntlet",
+                "earth_shatter"
+            ]
+        },
         "quirk_info": {
             "type": "palladium:dummy",
             "properties": {
@@ -30,6 +68,9 @@
                 "title": {
                     "text": "Harden"
                 },
+                "description": {
+                    "text": "Let's you harden your body to increase it's durability"
+                },
                 "icon": "ff:textures/icons/hardening.png"
             },
             "state": {
@@ -41,23 +82,22 @@
                         "power": "ff:hardening"
                     },
                     "conditions": {
-                        "type": "palladium:and",
-                        "conditions": [
-                            {
-                                "type": "palladium:ability_unlocked",
-                                "ability": "quirk_info"
-                            }
-                        ]
+                        "type": "palladium:ability_unlocked",
+                        "ability": "quirk_info"
                     }
                 }
             }
         },
         "harden_body": {
-            "type": "palladium:attribute_modifier",
+            "type": "yha:physical_stat_modifier",
             "modifiers": {
-                "attribute": "minecraft:armor",
-                "amount": 8,
-                "operation": "add_value"
+                "yha:physical_strength": 4,
+                "yha:physical_agility": -2,
+                "yha:physical_endurance": 0,
+                "yha:physical_intelligence": 0,
+                "yha:physical_fortitude": 8,
+                "yha:physical_vitality": 0,
+                "yha:physical_dexterity": 0
             },
             "properties": {
                 "list_index": 0,
@@ -75,7 +115,6 @@
                         "type": "palladium:ability_key"
                     },
                     "behaviour": "toggle",
-                    "time": 0,
                     "cooldown": 1
                 },
                 "unlocking": {
@@ -91,20 +130,15 @@
                 "title": {
                     "text": "Red Gauntlet"
                 },
+                "description": {
+                    "text": "Dash forward and punch giving some mobility and a offense use case"
+                },
                 "icon": "ff:textures/icons/red_gauntlet.png"
             },
             "state": {
                 "unlocking": {
-                    "type": "palladium:conditional",
-                    "conditions": {
-                        "type": "palladium:and",
-                        "conditions": [
-                            {
-                                "type": "palladium:ability_unlocked",
-                                "ability": "quirk_info"
-                            }
-                        ]
-                    }
+                    "type": "palladium:ability_unlocked",
+                    "ability": "quirk_info"
                 }
             }
         },
@@ -163,11 +197,8 @@
             },
             "state": {
                 "enabling": {
-                    "type": "palladium:conditional",
-                    "conditions": {
-                        "type": "palladium:ability_last_tick",
-                        "ability": "ff:hardening#red_gauntlet"
-                    }
+                    "type": "palladium:ability_last_tick",
+                    "ability": "ff:hardening#red_gauntlet"
                 }
             }
         },
@@ -181,11 +212,8 @@
             },
             "state": {
                 "enabling": {
-                    "type": "palladium:conditional",
-                    "conditions": {
-                        "type": "palladium:ability_last_tick",
-                        "ability": "ff:hardening#red_gauntlet"
-                    }
+                    "type": "palladium:ability_last_tick",
+                    "ability": "ff:hardening#red_gauntlet"
                 }
             }
         },
@@ -197,11 +225,8 @@
             },
             "state": {
                 "enabling": {
-                    "type": "palladium:conditional",
-                    "conditions": {
-                        "type": "palladium:ability_enabled",
-                        "ability": "ff:hardening#red_gauntlet"
-                    }
+                    "type": "palladium:ability_enabled",
+                    "ability": "ff:hardening#red_gauntlet"
                 }
             }
         },
@@ -212,7 +237,10 @@
                 "title": {
                     "text": "Earth Shatter"
                 },
-                "icon": "ff:textures/icons/red_gauntlet.png"
+                "description": {
+                    "text": "Slam the ground hard enough to shatter the earth"
+                },
+                "icon": "ff:textures/icons/earth_shatter.png"
             },
             "state": {
                 "unlocking": {
@@ -223,13 +251,8 @@
                         "power": "ff:hardening"
                     },
                     "conditions": {
-                        "type": "palladium:and",
-                        "conditions": [
-                            {
-                                "type": "palladium:ability_unlocked",
-                                "ability": "quirk_info"
-                            }
-                        ]
+                        "type": "palladium:ability_unlocked",
+                        "ability": "quirk_info"
                     }
                 }
             }
@@ -243,27 +266,24 @@
                 "title": {
                     "text": "Earth Shatter"
                 },
-                "icon": "ff:textures/icons/red_gauntlet.png"
+                "icon": "ff:textures/icons/earth_shatter.png"
             },
             "state": {
                 "unlocking": {
-                    "type": "palladium:conditional",
-                    "conditions": {
-                        "type": "palladium:and",
-                        "conditions": [
-                            {
-                                "type": "palladium:ability_enabled",
-                                "ability": "ff:hardening#harden_body"
-                            },
-                            {
-                                "type": "palladium:on_ground"
-                            },
-                            {
-                                "type": "palladium:ability_unlocked",
-                                "ability": "gui_earthshatter"
-                            }
-                        ]
-                    }
+                    "type": "palladium:and",
+                    "conditions": [
+                        {
+                            "type": "palladium:ability_enabled",
+                            "ability": "ff:hardening#harden_body"
+                        },
+                        {
+                            "type": "palladium:on_ground"
+                        },
+                        {
+                            "type": "palladium:ability_unlocked",
+                            "ability": "gui_earthshatter"
+                        }
+                    ]
                 },
                 "enabling": {
                     "type": "palladium:key_bind",
@@ -385,7 +405,7 @@
                 "title": {
                     "text": "Block"
                 },
-                "icon": "ff:textures/icons/harden_body.png"
+                "icon": "ff:textures/icons/block.png"
             },
             "state": {
                 "unlocking": {
@@ -500,7 +520,10 @@
                 "title": {
                     "text": "Block"
                 },
-                "icon": "ff:textures/icons/harden_body.png"
+                "description": {
+                    "text": "While you have hardening on, you can put your arms together in front of yourself to block attacks, when sprinting you block all around you as you charge forward"
+                },
+                "icon": "ff:textures/icons/block.png"
             },
             "state": {
                 "unlocking": {

@@ -53,11 +53,15 @@
             }
         },
         "steel_body": {
-            "type": "palladium:attribute_modifier",
+            "type": "yha:physical_stat_modifier",
             "modifiers": {
-                "attribute": "minecraft:armor",
-                "amount": 8,
-                "operation": "add_value"
+                "yha:physical_strength": 4,
+                "yha:physical_agility": -3,
+                "yha:physical_endurance": 0,
+                "yha:physical_intelligence": 0,
+                "yha:physical_fortitude": 8,
+                "yha:physical_vitality": 2,
+                "yha:physical_dexterity": 0
             },
             "properties": {
                 "list_index": 0,
@@ -291,7 +295,7 @@
                 "title": {
                     "text": "Block"
                 },
-                "icon": "ff:textures/icons/steel_body.png"
+                "icon": "ff:textures/icons/block.png"
             },
             "state": {
                 "unlocking": {
@@ -407,7 +411,7 @@
                 "title": {
                     "text": "Block"
                 },
-                "icon": "ff:textures/icons/steel_body.png"
+                "icon": "ff:textures/icons/block.png"
             },
             "state": {
                 "unlocking": {

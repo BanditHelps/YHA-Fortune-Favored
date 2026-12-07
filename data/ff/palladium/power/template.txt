@@ -1,6 +1,16 @@
 {
     "name": "QuirkName",
     "icon": "ff:textures/icons/quirkicon.png",
+    "depends_on": "yha:quirk",
+    "screen": "ff:power/quirkname",
+    "yha_leveling": {
+        "xp_curve": {
+            "type": "linear",
+            "base": 100,
+            "increase": 25
+        },
+        "points_per_level": 1
+    },
     "persistent_data": true,
     "abilities": {
     }

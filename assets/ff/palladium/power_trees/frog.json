@@ -4,7 +4,7 @@
     "nodes": {
         "fall_immune": [0.0, 1.75],
         "jump": [-1.0, 1.75],
-        "tongue_grapple": [-4.0, -2.0],
+        "tongue_grapple": [-4.75, -2.0],
         "secrete_substance": [-3.0, -0.25],
         "stomach": [-3.0, -3.75],
         "stick_walls": [-1.0, 1.0],
@@ -12,7 +12,10 @@
         "shockwave_on_leap": [0.0, 1.0],
         "quirk_info": [-3.0, -2.0],
         "upgrade_tonguepower1": [-4.75, -1.0],
-        "upgrade_tonguerange1": [-4.75, -3.0]
+        "upgrade_tonguerange1": [-4.75, -3.0],
+        "constantability_xp": [0.0, 0.0],
+        "ability_xp": [0.0, 0.0],
+        "substance": [0.0, 0.0]
     },
     "connections": []
 }

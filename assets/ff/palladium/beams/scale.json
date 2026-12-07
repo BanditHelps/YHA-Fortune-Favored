@@ -1,5 +1,5 @@
 {
-    "body_part": "right_arm",
+    "anchor": "right_arm",
     "offset": [
         0,
         -11,
